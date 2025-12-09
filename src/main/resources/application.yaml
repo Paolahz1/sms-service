@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: sms
+
+server:
+  port: 8095
+
+twilio:
+  accountSid: ${TWILIO_ACCOUNT_SID}
+  authToken: ${TWILIO_AUTH_TOKEN}
