@@ -1,5 +1,6 @@
 package com.foodcourt.sms.infrastructure.input.rest;
 
+import com.foodcourt.sms.application.dto.SendNotificationCommand;
 import com.foodcourt.sms.application.dto.SendPinCommand;
 import com.foodcourt.sms.application.handler.ISmsHandler;
 import lombok.RequiredArgsConstructor;
@@ -19,9 +20,14 @@ public class SmsController {
     private final ISmsHandler handler;
 
     @PostMapping("/pin")
-    public ResponseEntity<Void> createOrder(@RequestBody SendPinCommand command) {
+    public ResponseEntity<Void> sendPin(@RequestBody SendPinCommand command) {
         handler.sendPin(command);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
+    @PostMapping("/notification")
+    public ResponseEntity<Void> sendNotification(@RequestBody SendNotificationCommand command) {
+        handler.sendNotification(command);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
 }
