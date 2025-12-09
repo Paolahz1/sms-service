@@ -30,18 +30,19 @@ public class SmsSender implements ISmsPersistencePort {
                 .create();
     }
 
-//    @Override
-//    public void sendNotification(String phone) {
-//        Twilio.init(accountSid, authToken);
-//
-//        String formattedPhone = validateAndFormatPhone(phone);
-//
-//        Message.creator(
-//                        new PhoneNumber("+573168455043"),
-//                        new PhoneNumber("+18502900758"),
-//                        "Lo sentimos, tu pedido ya está en preparación y no puede cancelarse")
-//                .create();
-//    }
+    @Override
+    public void sendNotification(String phone) {
+
+        Twilio.init(accountSid, authToken);
+
+        String formattedPhone = validateAndFormatPhone(phone);
+
+        Message.creator(
+                        new PhoneNumber("+573168455043"),
+                        new PhoneNumber("+18502900758"),
+                        "Lo sentimos, tu pedido ya está en preparación y no puede cancelarse")
+                .create();
+    }
 
 
     private String validateAndFormatPhone(String phone) {
